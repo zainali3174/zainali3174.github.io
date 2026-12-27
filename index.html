@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8f5">
+  <meta name="description" content="Zain Ali Zahid — final-year Mechatronics and Control Engineering student at UET Lahore. Engineering portfolio featuring industrial automation, process control, condition monitoring and robotics.">
+  <meta property="og:title" content="Zain Ali Zahid | Engineering Portfolio">
+  <meta property="og:description" content="Industrial automation, instrumentation, control systems and engineering projects.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://zainzahid.me/">
+  <link rel="canonical" href="https://zainzahid.me/">
+  <title>Zain Ali Zahid | Engineering Portfolio</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f7f8f5;
+      --white: #ffffff;
+      --ink: #162b2d;
+      --muted: #516365;
+      --accent: #176f68;
+      --accent-dark: #0b514b;
+      --soft: #e5efea;
+      --line: #dce4df;
+      --dark: #183c3b;
+      --gutter: clamp(1.1rem, 4vw, 3rem);
+      --radius: 14px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 1.5rem; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: Inter, Aptos, "Segoe UI", Arial, sans-serif; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+    a { color: var(--accent-dark); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    a:focus-visible, summary:focus-visible { outline: 3px solid #4a9b90; outline-offset: 4px; border-radius: 4px; }
+    a:hover { color: var(--accent); }
+    p, h1, h2, h3, h4 { margin: 0; }
+    .wrap { width: min(100%, 1180px); margin: 0 auto; padding-inline: var(--gutter); }
+    .skip { position: fixed; z-index: 5; padding: .6rem 1rem; background: var(--white); transform: translateY(-150%); }
+    .skip:focus { transform: translateY(0); }
+    header { border-bottom: 1px solid var(--line); background: var(--paper); }
+    .nav { display: flex; align-items: center; justify-content: space-between; min-height: 72px; gap: 1.5rem; }
+    .brand { display: inline-flex; align-items: center; gap: .7rem; text-decoration: none; font-size: .95rem; color: var(--ink); font-weight: 700; white-space: nowrap; }
+    .monogram { display: grid; place-items: center; background: var(--dark); color: var(--white); border-radius: 8px; height: 35px; width: 35px; font: 700 .8rem/1 "Segoe UI", sans-serif; letter-spacing: -.04em; }
+    .nav-links { list-style: none; display: flex; align-items: center; flex-wrap: wrap; justify-content: flex-end; padding: 0; margin: 0; gap: 1.6rem; }
+    .nav-links a { font-size: .88rem; font-weight: 600; color: var(--muted); text-decoration: none; }
+    .nav-links a:hover { color: var(--accent-dark); }
+    .hero { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(250px, .9fr); align-items: center; gap: clamp(2rem, 5vw, 4.5rem); padding-block: clamp(3.1rem, 8vw, 6rem) clamp(3rem, 6vw, 4.5rem); }
+    .eyebrow { font-weight: 700; font-size: .73rem; text-transform: uppercase; letter-spacing: .12em; color: var(--accent-dark); }
+    h1 { font-size: clamp(2.9rem, 7vw, 5.2rem); letter-spacing: -.065em; line-height: 1.02; font-weight: 750; margin: .65rem 0 1.05rem; }
+    .hero-title { font-size: clamp(1.3rem, 2.5vw, 1.9rem); font-weight: 650; line-height: 1.25; letter-spacing: -.035em; margin-bottom: .85rem; }
+    .hero-copy { max-width: 650px; font-size: clamp(1rem, 1.7vw, 1.12rem); color: var(--muted); }
+    .actions { display: flex; gap: .65rem; flex-wrap: wrap; margin-top: 1.55rem; }
+    .button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: .64rem 1.1rem; border: 1px solid var(--line); border-radius: 8px; font-size: .88rem; font-weight: 700; text-decoration: none; color: var(--ink); background: transparent; }
+    .button.primary { background: var(--dark); color: white; border-color: var(--dark); }
+    .button.primary:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+    .button.secondary:hover { border-color: var(--accent); background: var(--soft); }
+    .profile-panel { border-left: 2px solid var(--accent); padding: .35rem 0 .35rem 1.6rem; }
+    .profile-panel h2 { color: var(--ink); font-size: .87rem; font-weight: 730; margin-bottom: .85rem; }
+    .profile-panel dl { margin: 0; display: grid; gap: .8rem; }
+    .profile-panel dt { font-size: .76rem; color: var(--muted); line-height: 1.4; }
+    .profile-panel dd { font-size: .96rem; line-height: 1.45; font-weight: 650; margin: .18rem 0 0; }
+    .profile-panel .focus { color: var(--accent-dark); }
+    .section { padding-block: clamp(2.4rem, 5vw, 4rem); border-top: 1px solid var(--line); }
+    .section-head { margin-bottom: 1.75rem; display: flex; justify-content: space-between; align-items: end; gap: 1.5rem; }
+    .section-head h2 { font-size: clamp(1.75rem, 3vw, 2.4rem); letter-spacing: -.04em; line-height: 1.1; }
+    .section-head p { color: var(--muted); max-width: 480px; font-size: .95rem; }
+    .projects { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1rem; align-items: start; }
+    .project { grid-column: span 2; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.35rem; display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+    .project.wide { grid-column: span 3; }
+    .project .eyebrow { margin-bottom: .65rem; font-size: .69rem; line-height: 1.4; letter-spacing: .08em; }
+    .project h3 { font-size: 1.2rem; letter-spacing: -.025em; line-height: 1.3; margin-bottom: .65rem; }
+    .project .summary { color: var(--muted); font-size: .92rem; margin-bottom: 1rem; }
+    .tags { padding: 0; margin: 0 0 .9rem; display: flex; flex-wrap: wrap; gap: .35rem; list-style: none; }
+    .tags li { background: var(--soft); color: var(--accent-dark); border-radius: 5px; padding: .22rem .48rem; font-size: .75rem; font-weight: 600; line-height: 1.35; }
+    .project details { border-top: 1px solid var(--line); padding-top: .7rem; margin-top: auto; }
+    summary { cursor: pointer; font-weight: 680; color: var(--accent-dark); font-size: .85rem; }
+    summary:hover { color: var(--accent); }
+    .detail-body { font-size: .88rem; margin-top: .65rem; color: var(--muted); }
+    .detail-body ul { padding-left: 1.15rem; margin: .35rem 0 0; }
+    .detail-body li + li { margin-top: .45rem; }
+    .status { display: inline-block; background: #f1eee1; color: #67552a; font-size: .68rem; padding: .2rem .48rem; border-radius: 4px; letter-spacing: .02em; vertical-align: middle; margin-left: .4rem; text-transform: none; }
+    .more-projects { margin-top: 1rem; border: 1px solid var(--line); border-radius: var(--radius); background: #edf1ec; padding: 1rem 1.35rem; }
+    .more-projects summary { font-size: .95rem; color: var(--ink); }
+    .more-list { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1.6rem; margin-top: .7rem; }
+    .more-item { padding: .9rem 0; border-top: 1px solid #d5dfd6; }
+    .more-item h3 { font-size: .98rem; line-height: 1.3; margin-bottom: .22rem; }
+    .more-item p { font-size: .87rem; color: var(--muted); }
+    .experience-list { border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr 1fr; column-gap: 2rem; }
+    .experience { padding: 1.35rem 0; border-bottom: 1px solid var(--line); }
+    .time { font-size: .77rem; color: var(--muted); font-weight: 600; display: block; margin-bottom: .3rem; }
+    .experience h3 { font-size: 1.12rem; letter-spacing: -.02em; line-height: 1.35; }
+    .org { color: var(--accent-dark); font-size: .86rem; font-weight: 650; margin-top: .2rem; }
+    .experience p { color: var(--muted); font-size: .91rem; margin-top: .55rem; }
+    .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .skill-group { padding: 1.1rem 1.25rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); }
+    .skill-group h3 { font-size: 1rem; margin-bottom: .55rem; letter-spacing: -.015em; }
+    .skill-group p { font-size: .9rem; color: var(--muted); }
+    .recognition { margin-top: 1.2rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .recognition article { border-left: 2px solid var(--accent); padding: .2rem 1rem; }
+    .recognition h3 { font-size: 1rem; letter-spacing: -.015em; line-height: 1.4; margin-bottom: .35rem; }
+    .recognition p { font-size: .88rem; color: var(--muted); }
+    .contact { margin-block: clamp(2.4rem, 5vw, 4rem); background: var(--dark); color: white; border-radius: var(--radius); padding: clamp(1.5rem, 4vw, 2.7rem); display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
+    .contact h2 { font-size: clamp(1.7rem, 3vw, 2.25rem); line-height: 1.12; letter-spacing: -.04em; }
+    .contact p { color: #d1e3de; margin-top: .5rem; font-size: .94rem; max-width: 570px; }
+    .contact .actions { margin: 0; flex-shrink: 0; }
+    .contact .button { background: white; border-color: white; color: var(--dark); }
+    .contact .button.secondary { background: transparent; color: white; border-color: #7fa9a4; }
+    .contact .button:hover { background: #e0eee9; color: var(--dark); }
+    footer { border-top: 1px solid var(--line); color: var(--muted); font-size: .8rem; padding-block: 1.25rem; }
+    .footer-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .7rem; }
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+      .profile-panel { padding-left: 1.15rem; }
+      .profile-panel dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .projects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .project, .project.wide { grid-column: span 1; }
+      .project:last-child { grid-column: 1 / -1; }
+      .section-head { align-items: start; flex-direction: column; gap: .65rem; }
+      .contact { align-items: flex-start; flex-direction: column; }
+    }
+    @media (max-width: 560px) {
+      .nav { padding-block: .9rem; display: block; }
+      .nav-links { justify-content: space-between; margin-top: .8rem; gap: .5rem; }
+      .nav-links a { font-size: .83rem; }
+      .hero { padding-top: 2.4rem; }
+      .profile-panel dl { grid-template-columns: 1fr; gap: .65rem; }
+      .projects, .more-list, .experience-list, .skills-grid, .recognition { grid-template-columns: 1fr; }
+      .project, .project.wide, .project:last-child { grid-column: 1; }
+      .project { padding: 1.15rem; }
+      .contact { gap: 1.2rem; }
+      .button { min-height: 46px; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <nav class="wrap nav" aria-label="Main navigation">
+      <a class="brand" href="#main"><span class="monogram" aria-hidden="true">ZZ</span>Zain Zahid</a>
+      <ul class="nav-links">
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="main" class="wrap">
+    <section class="hero" aria-labelledby="intro-heading">
+      <div>
+        <p class="eyebrow">Mechatronics &amp; Control Engineering</p>
+        <h1 id="intro-heading">Zain Ali Zahid</h1>
+        <p class="hero-title">Industrial automation, instrumentation &amp; control systems.</p>
+        <p class="hero-copy">Final-year engineering student with hands-on work in PLC-based automation, closed-loop process control, predictive maintenance and robotic system integration. Interested in engineering solutions for critical infrastructure and industrial operations.</p>
+        <div class="actions">
+          <a class="button primary" href="#projects">View engineering projects</a>
+          <a class="button secondary" href="https://www.linkedin.com/in/zain-ali-zahid/">LinkedIn</a>
+          <a class="button secondary" href="https://github.com/zainali3174">GitHub</a>
+        </div>
+      </div>
+      <aside class="profile-panel" aria-label="Profile at a glance">
+        <h2>At a glance</h2>
+        <dl>
+          <div><dt>University</dt><dd>UET Lahore, Pakistan</dd></div>
+          <div><dt>Degree</dt><dd>B.Sc. Mechatronics &amp; Control Engineering</dd></div>
+          <div><dt>Expected graduation</dt><dd>June 2027</dd></div>
+          <div><dt>Career focus</dt><dd class="focus">Industrial automation · Data centres · Instrumentation and control</dd></div>
+        </dl>
+      </aside>
+    </section>
+    <section class="section" id="projects" aria-labelledby="projects-heading">
+      <div class="section-head">
+        <h2 id="projects-heading">Selected engineering projects</h2>
+        <p>Control logic, instrumentation, system integration and practical problem-solving.</p>
+      </div>
+      <div class="projects">
+        <article class="project">
+          <p class="eyebrow">Industrial automation</p>
+          <h3>Automated Sorting Conveyor</h3>
+          <p class="summary">Developed sensor-driven object sorting and counting on an industrial PLC, reusing the hardware from an earlier embedded-control implementation.</p>
+          <ul class="tags" aria-label="Technologies"><li>Siemens S7-1200</li><li>TIA Portal</li><li>Sensors &amp; actuators</li></ul>
+          <details>
+            <summary>Technical details</summary>
+            <div class="detail-body"><ul>
+              <li>Configured the PLC logic for metal/non-metal detection, conveyor operation, diversion and separate object counts.</li>
+              <li>Integrated photoelectric and metallic detection sensors and motor/actuator control.</li>
+              <li>Earlier implementation used a Tiva C microcontroller and IR sensors for size-based sorting on the same conveyor platform.</li>
+            </ul></div>
+          </details>
+        </article>
+        <article class="project">
+          <p class="eyebrow">Instrumentation &amp; process control</p>
+          <h3>Smart Valve Temperature Controller</h3>
+          <p class="summary">Implemented a closed-loop temperature regulation system with an industrial controller and a custom interface for real-time monitoring and parameter adjustment.</p>
+          <ul class="tags" aria-label="Technologies"><li>AZBIL controller</li><li>PID</li><li>Python HMI</li></ul>
+          <details>
+            <summary>Technical details</summary>
+            <div class="detail-body"><ul>
+              <li>Applied PID control to temperature regulation.</li>
+              <li>Developed a custom HMI for live monitoring and on-the-fly tuning of control parameters.</li>
+              <li>Connected instrumentation, feedback control and an operator-facing interface in one project.</li>
+            </ul></div>
+          </details>
+        </article>
+        <article class="project">
+          <p class="eyebrow">Equipment reliability</p>
+          <h3>DrillSense — Condition Monitoring</h3>
+          <p class="summary">Built a multi-sensor predictive-maintenance pipeline for a vertical drill, with real-time equipment health scoring and a live dashboard.</p>
+          <ul class="tags" aria-label="Technologies"><li>Python</li><li>Arduino</li><li>Signal processing</li><li>Machine learning</li></ul>
+          <details>
+            <summary>Technical details</summary>
+            <div class="detail-body"><ul>
+              <li>Acquired current, vibration, temperature and humidity data; detected operating-cycle phases and extracted sliding-window features.</li>
+              <li>Compared XGBoost, random forest, SVM and decision tree models.</li>
+              <li>Built an inference dashboard displaying equipment health scores, confidence, sensor trends and maintenance recommendations.</li>
+            </ul></div>
+          </details>
+        </article>
+        <article class="project wide">
+          <p class="eyebrow">Robotic system integration</p>
+          <h3>Vision-Guided Franka Manipulation</h3>
+          <p class="summary">Developed a ROS 2 pipeline spanning simulation and physical robot hardware, with calibrated camera perception and autonomous object manipulation at UET's Human-Centered Robotics Lab.</p>
+          <ul class="tags" aria-label="Technologies"><li>Franka Panda</li><li>ROS 2</li><li>MoveIt 2</li><li>RGB-D vision</li><li>Pinocchio</li></ul>
+          <details>
+            <summary>Technical details</summary>
+            <div class="detail-body"><ul>
+              <li>Integrated inverse kinematics, motion planning and execution on the Franka platform.</li>
+              <li>Calibrated overhead perception and used AprilTag-based detection for pick, place and stacking of cubes.</li>
+              <li>Extended the system to color-based detection and autonomous execution in a vision-guided Tic-Tac-Toe demonstration.</li>
+            </ul></div>
+          </details>
+        </article>
+        <article class="project wide">
+          <p class="eyebrow">Final year project <span class="status">Ongoing</span></p>
+          <h3>Intent-Aware Human-Robot Collaboration</h3>
+          <p class="summary">Leading the development of a vision-based collaborative assembly system that aims to recognize human intent and adapt a robot's actions in a shared workspace.</p>
+          <ul class="tags" aria-label="Technologies"><li>Franka Panda</li><li>ROS 2</li><li>RGB-D perception</li><li>Motion planning</li></ul>
+          <details>
+            <summary>Technical details</summary>
+            <div class="detail-body"><ul>
+              <li>Project direction: human action recognition and context-aware act/yield decisions during shared assembly tasks.</li>
+              <li>Investigating real-time perception, intent prediction and adaptive robotic motion.</li>
+              <li>Leading team coordination and technical development. The system is currently in development.</li>
+            </ul></div>
+          </details>
+        </article>
+      </div>
+      <details class="more-projects">
+        <summary>Additional engineering projects</summary>
+        <div class="more-list">
+          <article class="more-item"><h3>SUPARCO CanSat — Sensor Fusion</h3><p>Combined IMU, magnetometer, barometer and GPS data for landing prediction. Team placed 5th nationally in 2025.</p></article>
+          <article class="more-item"><h3>Franka Simulation &amp; Hardware Integration</h3><p>Developed an initial common Drake-MIT / libfranka codebase for simulation and hardware compatibility.</p></article>
+          <article class="more-item"><h3>BRIDGE Robotics Demonstrations</h3><p>Designed MuJoCo pick-and-place and obstacle-avoidance exercises and documented reproducible setup instructions.</p></article>
+          <article class="more-item"><h3>AR Robotics Teaching Application</h3><p>Built an interactive manipulator-operation prototype with Unity, C# and Meta Quest 3.</p></article>
+          <article class="more-item"><h3>Self-Balancing Beam</h3><p>Controlled a BLDC-powered balance system with tuned PID, MPU6050 feedback and live data monitoring using Tiva C.</p></article>
+          <article class="more-item"><h3>Line-Following Robot</h3><p>Implemented browser-based real-time PID parameter tuning over WebSocket using ESP32.</p></article>
+          <article class="more-item"><h3>ESP32-CAM Surveillance Car</h3><p>Developed wireless driving, PWM motor control and live video streaming through a browser interface.</p></article>
+        </div>
+      </details>
+    </section>
+    <section class="section" id="experience" aria-labelledby="experience-heading">
+      <div class="section-head"><h2 id="experience-heading">Experience</h2></div>
+      <div class="experience-list">
+        <article class="experience">
+          <span class="time">Jun–Sep 2026</span>
+          <h3>Research Intern</h3>
+          <p class="org">Human-Centered Robotics Lab · UET Lahore</p>
+          <p>Integrated robotics perception, motion planning and manipulation from simulation to hardware. Represented the lab at Indus RAS Expo 2026, discussing technical systems and applications with visitors.</p>
+        </article>
+        <article class="experience">
+          <span class="time">Jul–Aug 2026</span>
+          <h3>Intern</h3>
+          <p class="org">BRIDGE · Erasmus+ CBHE</p>
+          <p>Developed and documented robotics simulation exercises, made setup instructions reproducible and guided bootcamp participants through technical training and demonstrations.</p>
+        </article>
+        <article class="experience">
+          <span class="time">Jun–Aug 2025</span>
+          <h3>Research Intern</h3>
+          <p class="org">XR Lab · UET Lahore</p>
+          <p>Developed and deployed a functional augmented-reality prototype to make robotic manipulator operation accessible to learners using Unity, C# and Meta Quest 3.</p>
+        </article>
+        <article class="experience">
+          <span class="time">2026–Present</span>
+          <h3>Website &amp; Customer Inquiry Management</h3>
+          <p class="org"><a href="https://nextec.com.pk/">NexTec</a> · Industrial instrumentation &amp; electrical components</p>
+          <p>Develop and manage the company's online presence, maintaining technical product information, improving the website and supporting customer inquiry handling.</p>
+        </article>
+      </div>
+      <div class="recognition">
+        <article><h3>National competition achievement</h3><p>5th place nationally, SUPARCO CanSat Competition (2025); winner and runner-up in multiple inter-university robotics competitions.</p></article>
+        <article><h3>Technical leadership &amp; outreach</h3><p>Led event modules at RoboCom 2026, managed club sponsorship responsibilities, led project and competition teams, and delivered STEM outreach and technical sessions.</p></article>
+      </div>
+    </section>
+    <section class="section" id="skills" aria-labelledby="skills-heading">
+      <div class="section-head"><h2 id="skills-heading">Technical skills</h2><p>Applied through engineering projects and research internships.</p></div>
+      <div class="skills-grid">
+        <article class="skill-group"><h3>Industrial automation &amp; control</h3><p>Siemens S7-1200 · TIA Portal · PID feedback control · HMI development · Sensors and actuators</p></article>
+        <article class="skill-group"><h3>Instrumentation &amp; data</h3><p>Multi-sensor acquisition · Signal processing · Condition monitoring · Feature engineering · Machine learning · Live dashboards</p></article>
+        <article class="skill-group"><h3>Robotics &amp; integration</h3><p>ROS 2 · MoveIt 2 · MuJoCo · Franka Panda · RGB-D vision · Motion planning · Simulation-to-hardware integration</p></article>
+        <article class="skill-group"><h3>Programming &amp; engineering tools</h3><p>Python · C/C++ · Embedded C · MATLAB/Simulink · Tiva C · ESP32 · Arduino · Linux · Git · SolidWorks</p></article>
+      </div>
+    </section>
+    <section class="contact" id="contact" aria-labelledby="contact-heading">
+      <div>
+        <h2 id="contact-heading">Let's connect.</h2>
+        <p>Open to graduate engineering opportunities in industrial automation, critical infrastructure and instrumentation &amp; control.</p>
+      </div>
+      <div class="actions">
+        <a class="button" href="https://www.linkedin.com/in/zain-ali-zahid/">Connect on LinkedIn</a>
+        <a class="button secondary" href="https://github.com/zainali3174">GitHub</a>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap footer-inner"><span>Zain Ali Zahid · Engineering portfolio</span><span>Lahore, Pakistan</span></div>
+  </footer>
+
+
+</body>
+</html>
