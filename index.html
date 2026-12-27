@@ -68,6 +68,8 @@
     .project .eyebrow { margin-bottom: .65rem; font-size: .69rem; line-height: 1.4; letter-spacing: .08em; }
     .project h3 { font-size: 1.2rem; letter-spacing: -.025em; line-height: 1.3; margin-bottom: .65rem; }
     .project .summary { color: var(--muted); font-size: .92rem; margin-bottom: 1rem; }
+    .project-link { border-top: 1px solid var(--line); padding-top: .75rem; margin-top: auto; display: block; font-size: .88rem; font-weight: 700; color: var(--accent-dark); text-decoration: none; }
+    .project-link:hover, .more-item a:hover { text-decoration: underline; text-underline-offset: 3px; }
     .tags { padding: 0; margin: 0 0 .9rem; display: flex; flex-wrap: wrap; gap: .35rem; list-style: none; }
     .tags li { background: var(--soft); color: var(--accent-dark); border-radius: 5px; padding: .22rem .48rem; font-size: .75rem; font-weight: 600; line-height: 1.35; }
     .project details { border-top: 1px solid var(--line); padding-top: .7rem; margin-top: auto; }
@@ -83,6 +85,8 @@
     .more-item { padding: .9rem 0; border-top: 1px solid #d5dfd6; }
     .more-item h3 { font-size: .98rem; line-height: 1.3; margin-bottom: .22rem; }
     .more-item p { font-size: .87rem; color: var(--muted); }
+    .more-item a { color: var(--ink); text-decoration: none; }
+    .more-item a::after { content: " →"; color: var(--accent-dark); font-weight: 600; white-space: nowrap; }
     .experience-list { border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr 1fr; column-gap: 2rem; }
     .experience { padding: 1.35rem 0; border-bottom: 1px solid var(--line); }
     .time { font-size: .77rem; color: var(--muted); font-weight: 600; display: block; margin-bottom: .3rem; }
@@ -106,6 +110,36 @@
     .contact .button:hover { background: #e0eee9; color: var(--dark); }
     footer { border-top: 1px solid var(--line); color: var(--muted); font-size: .8rem; padding-block: 1.25rem; }
     .footer-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .7rem; }
+    [hidden] { display: none !important; }
+    .project-page { max-width: 1040px; padding-block: clamp(1.8rem, 4vw, 3.5rem); }
+    .breadcrumb { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; font-size: .85rem; color: var(--muted); margin-bottom: 1.5rem; }
+    .breadcrumb a { text-decoration: none; font-weight: 650; }
+    .case-intro { padding-bottom: 1.8rem; border-bottom: 1px solid var(--line); }
+    .case-intro h1 { font-size: clamp(2.35rem, 5.8vw, 4rem); line-height: 1.08; max-width: 940px; letter-spacing: -.052em; margin: .65rem 0 1rem; }
+    .case-intro .case-summary { max-width: 780px; color: var(--muted); font-size: 1.08rem; margin-bottom: 1.2rem; }
+    .case-intro .tags { margin: 0; }
+    .case-intro .tags li { padding: .35rem .65rem; }
+    .case-section { padding-block: 1.85rem; border-bottom: 1px solid var(--line); }
+    .case-section h2 { font-size: clamp(1.3rem, 2.7vw, 1.7rem); line-height: 1.25; letter-spacing: -.035em; margin-bottom: .8rem; }
+    .case-section p { color: var(--muted); font-size: .96rem; max-width: 800px; }
+    .case-section p + p { margin-top: .6rem; }
+    .case-section ul { color: var(--muted); margin: 0; padding-left: 1.2rem; max-width: 850px; font-size: .96rem; }
+    .case-section ul li + li { margin-top: .55rem; }
+    .architecture { display: flex; gap: .6rem; align-items: stretch; flex-wrap: nowrap; margin: .85rem 0 .9rem; }
+    .architecture .stage { flex: 1 1 0; min-width: 0; padding: .85rem; border: 1px solid var(--line); border-radius: 9px; background: var(--white); display: grid; place-items: center; text-align: center; font-size: .87rem; font-weight: 650; line-height: 1.35; }
+    .architecture .stage:nth-of-type(3) { background: var(--soft); color: var(--accent-dark); border-color: #cbded7; }
+    .architecture .flow-arrow { flex: 0 0 auto; align-self: center; color: var(--accent-dark); font-size: 1.15rem; }
+    .case-media { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .media-item { margin: 0; min-width: 0; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--white); }
+    .media-item img, .media-item video { width: 100%; display: block; background: #e7ece7; max-height: 450px; object-fit: contain; }
+    .media-item.featured { grid-column: 1 / -1; }
+    .media-item figcaption { padding: .75rem 1rem; font-size: .85rem; color: var(--muted); }
+    .asset-link { padding: 1rem 1.2rem; border: 1px solid var(--line); border-radius: 9px; background: var(--white); display: block; text-decoration: none; margin-bottom: .65rem; }
+    .asset-link:hover { border-color: var(--accent); background: var(--soft); }
+    .asset-link strong { font-size: .94rem; }
+    .asset-link span { display: block; color: var(--muted); font-size: .85rem; margin-top: .2rem; }
+    .case-bottom { padding-top: 1.5rem; }
+    .case-bottom a { display: inline-flex; gap: .5rem; align-items: center; text-decoration: none; font-weight: 650; font-size: .9rem; }
     @media (max-width: 860px) {
       .hero { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
       .profile-panel { padding-left: 1.15rem; }
@@ -127,6 +161,11 @@
       .project { padding: 1.15rem; }
       .contact { gap: 1.2rem; }
       .button { min-height: 46px; }
+      .architecture { flex-direction: column; gap: .35rem; }
+      .architecture .stage { min-height: 54px; }
+      .architecture .flow-arrow { transform: rotate(90deg); line-height: 1; }
+      .case-media { grid-template-columns: 1fr; }
+      .case-intro .case-summary { font-size: 1rem; }
     }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   </style>
@@ -135,12 +174,12 @@
   <a class="skip" href="#main">Skip to content</a>
   <header>
     <nav class="wrap nav" aria-label="Main navigation">
-      <a class="brand" href="#main"><span class="monogram" aria-hidden="true">ZZ</span>Zain Zahid</a>
+      <a class="brand" href="./#main"><span class="monogram" aria-hidden="true">ZZ</span>Zain Zahid</a>
       <ul class="nav-links">
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#experience">Experience</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#contact">Contact</a></li>
+        <li><a href="./#projects">Projects</a></li>
+        <li><a href="./#experience">Experience</a></li>
+        <li><a href="./#skills">Skills</a></li>
+        <li><a href="./#contact">Contact</a></li>
       </ul>
     </nav>
   </header>
@@ -178,82 +217,47 @@
           <h3>Automated Sorting Conveyor</h3>
           <p class="summary">Developed sensor-driven object sorting and counting on an industrial PLC, reusing the hardware from an earlier embedded-control implementation.</p>
           <ul class="tags" aria-label="Technologies"><li>Siemens S7-1200</li><li>TIA Portal</li><li>Sensors &amp; actuators</li></ul>
-          <details>
-            <summary>Technical details</summary>
-            <div class="detail-body"><ul>
-              <li>Configured the PLC logic for metal/non-metal detection, conveyor operation, diversion and separate object counts.</li>
-              <li>Integrated photoelectric and metallic detection sensors and motor/actuator control.</li>
-              <li>Earlier implementation used a Tiva C microcontroller and IR sensors for size-based sorting on the same conveyor platform.</li>
-            </ul></div>
-          </details>
+          <a class="project-link" href="?project=sorting-conveyor" aria-label="View Automated Sorting Conveyor project">View project →</a>
         </article>
         <article class="project">
           <p class="eyebrow">Instrumentation &amp; process control</p>
           <h3>Smart Valve Temperature Controller</h3>
           <p class="summary">Implemented a closed-loop temperature regulation system with an industrial controller and a custom interface for real-time monitoring and parameter adjustment.</p>
           <ul class="tags" aria-label="Technologies"><li>AZBIL controller</li><li>PID</li><li>Python HMI</li></ul>
-          <details>
-            <summary>Technical details</summary>
-            <div class="detail-body"><ul>
-              <li>Applied PID control to temperature regulation.</li>
-              <li>Developed a custom HMI for live monitoring and on-the-fly tuning of control parameters.</li>
-              <li>Connected instrumentation, feedback control and an operator-facing interface in one project.</li>
-            </ul></div>
-          </details>
+          <a class="project-link" href="?project=temperature-controller" aria-label="View Smart Valve Temperature Controller project">View project →</a>
         </article>
         <article class="project">
           <p class="eyebrow">Equipment reliability</p>
           <h3>DrillSense — Condition Monitoring</h3>
           <p class="summary">Built a multi-sensor predictive-maintenance pipeline for a vertical drill, with real-time equipment health scoring and a live dashboard.</p>
           <ul class="tags" aria-label="Technologies"><li>Python</li><li>Arduino</li><li>Signal processing</li><li>Machine learning</li></ul>
-          <details>
-            <summary>Technical details</summary>
-            <div class="detail-body"><ul>
-              <li>Acquired current, vibration, temperature and humidity data; detected operating-cycle phases and extracted sliding-window features.</li>
-              <li>Compared XGBoost, random forest, SVM and decision tree models.</li>
-              <li>Built an inference dashboard displaying equipment health scores, confidence, sensor trends and maintenance recommendations.</li>
-            </ul></div>
-          </details>
+          <a class="project-link" href="?project=drillsense" aria-label="View DrillSense project">View project →</a>
         </article>
         <article class="project wide">
           <p class="eyebrow">Robotic system integration</p>
           <h3>Vision-Guided Franka Manipulation</h3>
           <p class="summary">Developed a ROS 2 pipeline spanning simulation and physical robot hardware, with calibrated camera perception and autonomous object manipulation at UET's Human-Centered Robotics Lab.</p>
           <ul class="tags" aria-label="Technologies"><li>Franka Panda</li><li>ROS 2</li><li>MoveIt 2</li><li>RGB-D vision</li><li>Pinocchio</li></ul>
-          <details>
-            <summary>Technical details</summary>
-            <div class="detail-body"><ul>
-              <li>Integrated inverse kinematics, motion planning and execution on the Franka platform.</li>
-              <li>Calibrated overhead perception and used AprilTag-based detection for pick, place and stacking of cubes.</li>
-              <li>Extended the system to color-based detection and autonomous execution in a vision-guided Tic-Tac-Toe demonstration.</li>
-            </ul></div>
-          </details>
+          <a class="project-link" href="?project=franka-manipulation" aria-label="View Vision-Guided Franka Manipulation project">View project →</a>
         </article>
         <article class="project wide">
           <p class="eyebrow">Final year project <span class="status">Ongoing</span></p>
           <h3>Intent-Aware Human-Robot Collaboration</h3>
           <p class="summary">Leading the development of a vision-based collaborative assembly system that aims to recognize human intent and adapt a robot's actions in a shared workspace.</p>
           <ul class="tags" aria-label="Technologies"><li>Franka Panda</li><li>ROS 2</li><li>RGB-D perception</li><li>Motion planning</li></ul>
-          <details>
-            <summary>Technical details</summary>
-            <div class="detail-body"><ul>
-              <li>Project direction: human action recognition and context-aware act/yield decisions during shared assembly tasks.</li>
-              <li>Investigating real-time perception, intent prediction and adaptive robotic motion.</li>
-              <li>Leading team coordination and technical development. The system is currently in development.</li>
-            </ul></div>
-          </details>
+          <a class="project-link" href="?project=intent-aware-hrc" aria-label="View Intent-Aware Human-Robot Collaboration project">View project →</a>
         </article>
       </div>
       <details class="more-projects">
         <summary>Additional engineering projects</summary>
         <div class="more-list">
-          <article class="more-item"><h3>SUPARCO CanSat — Sensor Fusion</h3><p>Combined IMU, magnetometer, barometer and GPS data for landing prediction. Team placed 5th nationally in 2025.</p></article>
-          <article class="more-item"><h3>Franka Simulation &amp; Hardware Integration</h3><p>Developed an initial common Drake-MIT / libfranka codebase for simulation and hardware compatibility.</p></article>
-          <article class="more-item"><h3>BRIDGE Robotics Demonstrations</h3><p>Designed MuJoCo pick-and-place and obstacle-avoidance exercises and documented reproducible setup instructions.</p></article>
-          <article class="more-item"><h3>AR Robotics Teaching Application</h3><p>Built an interactive manipulator-operation prototype with Unity, C# and Meta Quest 3.</p></article>
-          <article class="more-item"><h3>Self-Balancing Beam</h3><p>Controlled a BLDC-powered balance system with tuned PID, MPU6050 feedback and live data monitoring using Tiva C.</p></article>
-          <article class="more-item"><h3>Line-Following Robot</h3><p>Implemented browser-based real-time PID parameter tuning over WebSocket using ESP32.</p></article>
-          <article class="more-item"><h3>ESP32-CAM Surveillance Car</h3><p>Developed wireless driving, PWM motor control and live video streaming through a browser interface.</p></article>
+          <article class="more-item"><h3><a href="?project=cansat">SUPARCO CanSat — Sensor Fusion</a></h3><p>Combined IMU, magnetometer, barometer and GPS data for landing prediction. Team placed 5th nationally in 2025.</p></article>
+          <article class="more-item"><h3><a href="?project=franka-sim-hardware">Franka Simulation &amp; Hardware Integration</a></h3><p>Developed an initial common Drake-MIT / libfranka codebase for simulation and hardware compatibility.</p></article>
+          <article class="more-item"><h3><a href="?project=bridge-robotics">BRIDGE Robotics Demonstrations</a></h3><p>Designed MuJoCo pick-and-place and obstacle-avoidance exercises and documented reproducible setup instructions.</p></article>
+          <article class="more-item"><h3><a href="?project=ar-robotics">AR Robotics Teaching Application</a></h3><p>Built an interactive manipulator-operation prototype with Unity, C# and Meta Quest 3.</p></article>
+          <article class="more-item"><h3><a href="?project=self-balancing-beam">Self-Balancing Beam</a></h3><p>Controlled a BLDC-powered balance system with tuned PID, MPU6050 feedback and live data monitoring using Tiva C.</p></article>
+          <article class="more-item"><h3><a href="?project=line-following-robot">Line-Following Robot</a></h3><p>Implemented browser-based real-time PID parameter tuning over WebSocket using ESP32.</p></article>
+          <article class="more-item"><h3><a href="?project=esp32-cam-surveillance">ESP32-CAM Surveillance Car</a></h3><p>Developed wireless driving, PWM motor control and live video streaming through a browser interface.</p></article>
         </div>
       </details>
     </section>
@@ -310,9 +314,304 @@
       </div>
     </section>
   </main>
+  <main id="project-main" class="wrap project-page" hidden=""></main>
   <footer>
     <div class="wrap footer-inner"><span>Zain Ali Zahid · Engineering portfolio</span><span>Lahore, Pakistan</span></div>
   </footer>
+  <script id="project-catalog" type="application/json">
+  {
+    "sorting-conveyor": {
+      "title": "Automated Sorting Conveyor",
+      "category": "Industrial automation",
+      "summary": "An automated object sorting and counting system, implemented first on an embedded microcontroller and later on an industrial PLC using the same conveyor hardware.",
+      "tags": ["Siemens S7-1200", "TIA Portal", "Tiva C", "Embedded C", "Industrial sensors", "Actuators"],
+      "overview": "The conveyor classifies objects using sensors, moves them along a controlled belt, diverts selected objects and maintains counts. The industrial automation implementation uses metal/non-metal detection; the earlier embedded implementation used size-based classification.",
+      "contributions": [
+        "Implemented the industrial PLC sequence for conveyor operation, object detection, diversion and counting.",
+        "Integrated photoelectric and metallic detection sensors with the conveyor motor and sorting actuator.",
+        "Adapted the existing Tiva C-based conveyor hardware to the Siemens S7-1200 platform and developed the corresponding industrial control logic."
+      ],
+      "architecture": ["Object detection & classification sensors", "PLC / embedded controller", "Motor & diverter control", "Sorted objects & counts"],
+      "approach": "The PLC implementation uses TIA Portal to combine sensor inputs, discrete control logic and actuator outputs. The two implementations illustrate how the same mechanical system can be controlled with either a microcontroller or a PLC.",
+      "outcomes": ["Metal and non-metal sorting with separate and total object counts in the PLC implementation.", "Earlier size-based sorting and counting on the Tiva C platform."],
+      "media": [],
+      "resources": []
+    },
+    "temperature-controller": {
+      "title": "Smart Valve Temperature Controller",
+      "category": "Instrumentation & process control",
+      "summary": "Closed-loop temperature regulation using an industrial AZBIL controller, PID control and a Python-based operator interface.",
+      "tags": ["AZBIL controller", "PID", "Python", "HMI", "Process control"],
+      "overview": "The project connects temperature regulation with an operator-facing interface for live process monitoring and control-parameter adjustment. It demonstrates the principles of industrial closed-loop process control.",
+      "contributions": ["Implemented a PID-based temperature regulation system with an AZBIL industrial controller.", "Developed a custom HMI for live monitoring and on-the-fly adjustment of control parameters."],
+      "architecture": ["Temperature feedback", "AZBIL PID controller", "Process / valve control", "Python HMI monitoring & adjustment"],
+      "approach": "The controller regulates temperature using feedback, while the custom interface exposes process information and tuning parameters. The architecture shown is a functional overview rather than a wiring diagram.",
+      "outcomes": ["Real-time temperature regulation and a custom monitoring interface.", "Control parameters can be adjusted during operation through the HMI."],
+      "media": [],
+      "resources": []
+    },
+    "drillsense": {
+      "title": "DrillSense — Condition Monitoring",
+      "category": "Equipment reliability & predictive maintenance",
+      "summary": "A multi-sensor condition-monitoring system for a vertical drill, combining data acquisition, signal processing, machine learning and real-time health visualization.",
+      "tags": ["Python", "Arduino", "Signal processing", "XGBoost", "Machine learning", "Live dashboard"],
+      "overview": "DrillSense monitors the behavior of a vertical drill using current, vibration, temperature and humidity measurements. The pipeline processes operating-cycle data and produces equipment-health information for maintenance decision support.",
+      "contributions": ["Built the four-sensor acquisition pipeline and operating-cycle detection logic.", "Engineered sliding-window features and benchmarked XGBoost, Random Forest, SVM and Decision Tree models.", "Developed a live dashboard with sensor trends, model confidence, equipment health scoring and maintenance recommendations."],
+      "architecture": ["Current, vibration, temperature & humidity", "Data acquisition & cycle detection", "Signal features & ML inference", "Health dashboard"],
+      "approach": "The system identifies operating-cycle phases and processes sensor windows into features for classification. Multiple models were compared before integrating inference into the dashboard.",
+      "outcomes": ["A complete acquisition-to-dashboard condition-monitoring pipeline.", "Live presentation of health scores, sensor data, model confidence and maintenance recommendations."],
+      "media": [],
+      "resources": []
+    },
+    "franka-manipulation": {
+      "title": "Vision-Guided Franka Manipulation",
+      "category": "Robotic system integration",
+      "summary": "A perception-driven robotic manipulation pipeline on the Franka Panda, developed from simulation to physical hardware during a research internship at UET Lahore.",
+      "tags": ["Franka Panda", "ROS 2", "MoveIt 2", "Pinocchio", "RGB-D vision", "MuJoCo"],
+      "overview": "The pipeline enables a robot to identify objects in its workspace, plan manipulation trajectories and act on physical objects. Work took place at the Human-Centered Robotics Lab.",
+      "contributions": ["Integrated inverse kinematics, motion planning and execution using Pinocchio, ROS 2 and MoveIt 2.", "Built and calibrated overhead camera perception with AprilTag-based object detection.", "Extended the perception pipeline to color-based detection for a vision-guided Tic-Tac-Toe demonstration."],
+      "architecture": ["Calibrated overhead camera", "Object perception & localization", "Inverse kinematics & motion planning", "Franka robot execution"],
+      "approach": "The perception pipeline supplies object positions to the motion-planning system. The robot then executes planned manipulation tasks in simulation and on hardware.",
+      "outcomes": ["Autonomous pick, place and stacking demonstrations.", "Vision-guided game-state perception and robotic move execution for Tic-Tac-Toe."],
+      "media": [],
+      "resources": []
+    },
+    "intent-aware-hrc": {
+      "title": "Intent-Aware Human-Robot Collaboration",
+      "category": "Final year project",
+      "status": "Ongoing",
+      "summary": "Leading the development of a collaborative assembly system that aims to recognize human intent and adapt a robot’s behavior in a shared workspace.",
+      "tags": ["Franka Panda", "ROS 2", "RGB-D perception", "Human intent recognition", "Motion planning"],
+      "overview": "The final-year project investigates collaborative manipulation without relying on fixed human/robot roles or pre-scripted turn-taking. The intended system combines human action perception, intent prediction and adaptive motion decisions.",
+      "contributions": ["Lead the project team and coordinate technical development.", "Develop the vision-based approach for workspace awareness and human action recognition.", "Investigate intent prediction and adaptive act/yield decisions for collaborative assembly."],
+      "architecture": ["RGB-D workspace perception", "Human action / intent recognition", "Adaptive decision & motion planning", "Collaborative robot behavior"],
+      "architectureTitle": "Planned system architecture",
+      "approach": "The research direction uses real-time visual perception to inform a collaborative robot’s next action. The system is intended to combine prediction with motion planning and interaction feedback.",
+      "outcomes": ["Currently in development.", "Final implementation, evaluation results and project demonstrations will be added after the relevant work is completed."],
+      "outcomesTitle": "Current status",
+      "media": [],
+      "resources": []
+    },
+    "cansat": {
+      "title": "SUPARCO CanSat — Sensor Fusion",
+      "category": "Instrumentation & sensor fusion",
+      "summary": "A real-time sensor-fusion and landing-prediction system developed for the 2025 national SUPARCO CanSat competition.",
+      "tags": ["IMU", "Magnetometer", "Barometer", "GPS", "Sensor fusion", "Estimation"],
+      "overview": "The project combines multiple sensor measurements to estimate state and predict landing during a CanSat descent. It applies engineering fundamentals in instrumentation, data processing and prediction.",
+      "contributions": ["Developed a sensor-fusion pipeline combining IMU, magnetometer, barometer and GPS measurements.", "Developed an algorithm to estimate landing location and time from descent data."],
+      "architecture": ["IMU, magnetometer, barometer & GPS", "Measurement processing & fusion", "State estimation", "Landing prediction"],
+      "approach": "Multiple complementary sensor measurements are combined to support real-time estimation and prediction.",
+      "outcomes": ["Team placed 5th nationally in the SUPARCO CanSat Competition (2025)."],
+      "media": [],
+      "resources": []
+    },
+    "franka-sim-hardware": {
+      "title": "Franka Simulation & Hardware Integration",
+      "category": "Simulation-to-hardware integration",
+      "summary": "Development of an initial common codebase to support simulated and physical Franka robotic platforms using the Drake-MIT framework.",
+      "tags": ["Franka", "Drake-MIT", "libfranka", "Simulation", "Hardware integration"],
+      "overview": "The project addressed compatibility between simulation and physical robotic systems and between different versions of the Franka platform.",
+      "contributions": ["Developed the initial pipeline for a common Drake-MIT codebase spanning simulation and hardware.", "Worked on compatibility and integration issues between different Franka platform versions."],
+      "architecture": ["Shared application logic", "Drake-MIT integration", "Simulation / libfranka interface", "Franka robot platform"],
+      "approach": "An integration layer connects the shared application logic with simulated and hardware environments, allowing the control implementation to be adapted across platform versions.",
+      "outcomes": ["An initial unified simulation-to-hardware integration pipeline."],
+      "media": [],
+      "resources": []
+    },
+    "bridge-robotics": {
+      "title": "BRIDGE Robotics Demonstrations",
+      "category": "Engineering simulation & technical training",
+      "summary": "Reproducible robotic manipulation simulations and technical training developed during the BRIDGE Erasmus+ CBHE project internship.",
+      "tags": ["ROS 2", "MoveIt 2", "MuJoCo", "Franka Panda", "GitHub", "Documentation"],
+      "overview": "Designed practical robotics simulation exercises for bootcamp participants, focused on manipulation and motion planning with a simulated Franka robot.",
+      "contributions": ["Built pick-and-place and dynamic obstacle-avoidance demonstrations in MuJoCo.", "Prepared reproducible setup documentation for participants.", "Guided bootcamp participants through hands-on simulation exercises and hardware demonstrations."],
+      "architecture": ["Robot & task simulation", "ROS 2 / MoveIt 2 planning", "MuJoCo manipulation exercises", "Reproducible training workflow"],
+      "approach": "The exercises connect robot simulation, motion planning and practical tasks. Setup instructions were documented to help participants reproduce the work independently.",
+      "outcomes": ["Pick-and-place and obstacle-avoidance demonstrations.", "Technical exercises, documentation and participant training delivered during the internship."],
+      "media": [],
+      "resources": []
+    },
+    "ar-robotics": {
+      "title": "AR Robotics Teaching Application",
+      "category": "Engineering education & software integration",
+      "summary": "An augmented-reality prototype that makes robotic manipulator operation accessible to learners through a Meta Quest 3 headset.",
+      "tags": ["Unity3D", "C#", "Meta Quest 3", "AR/VR", "Robotics"],
+      "overview": "Developed during a research internship at UET Lahore's XR Lab, the application explores interactive teaching tools for robotics.",
+      "contributions": ["Conceptualized a robotics teaching application for interactive manipulator operation.", "Developed the prototype in Unity3D using C#.", "Deployed the functional application to the Meta Quest 3 headset."],
+      "architecture": ["Learner interaction", "Unity / C# application", "AR manipulator interface", "Meta Quest 3 deployment"],
+      "approach": "The prototype combines an interactive headset interface with a software model of manipulator operation to support hands-on learning.",
+      "outcomes": ["Functional AR robotics teaching prototype deployed to Meta Quest 3."],
+      "media": [],
+      "resources": []
+    },
+    "self-balancing-beam": {
+      "title": "Self-Balancing Beam",
+      "category": "Embedded feedback control",
+      "summary": "A BLDC-powered self-balancing beam controlled through sensor feedback, embedded PID control and live data monitoring.",
+      "tags": ["Tiva C", "Embedded C", "BLDC", "MPU6050", "PID", "Python"],
+      "overview": "The project applies closed-loop feedback control to a mechanical system that must maintain its balance.",
+      "contributions": ["Implemented PID feedback control on a Tiva C microcontroller.", "Integrated MPU6050 gyroscope feedback and BLDC actuation.", "Implemented live data monitoring to observe the balancing system."],
+      "architecture": ["MPU6050 feedback", "Embedded PID controller", "BLDC motor actuation", "Beam motion & live monitoring"],
+      "approach": "Sensor measurements are fed back into a tuned PID controller, which computes the control effort used to adjust the beam.",
+      "outcomes": ["Embedded self-balancing control system with live monitoring."],
+      "media": [],
+      "resources": []
+    },
+    "line-following-robot": {
+      "title": "Line-Following Robot with Live Tuning",
+      "category": "Embedded control & wireless communication",
+      "summary": "An ESP32 line-following robot with PID parameters that can be tuned during testing through a browser-based WebSocket interface.",
+      "tags": ["ESP32", "C++", "PID", "WebSocket", "Embedded systems"],
+      "overview": "The project makes iterative PID tuning more convenient by allowing control parameters to be changed in real time instead of reflashing the controller for every adjustment.",
+      "contributions": ["Implemented embedded line-following control on an ESP32.", "Developed a browser-based interface for live PID parameter adjustment.", "Integrated WebSocket communication between the browser and controller."],
+      "architecture": ["Line detection feedback", "ESP32 PID control", "Robot motor actuation", "WebSocket tuning interface"],
+      "approach": "The embedded controller performs the robot's control task while a browser interface provides a way to adjust tuning parameters during testing.",
+      "outcomes": ["Real-time, browser-based PID tuning without requiring repeated firmware reflashing."],
+      "media": [],
+      "resources": []
+    },
+    "esp32-cam-surveillance": {
+      "title": "ESP32-CAM Surveillance Car",
+      "category": "Embedded systems & wireless communication",
+      "summary": "A Wi-Fi-controlled robotic car with live video streaming and a browser interface for remote motor control.",
+      "tags": ["ESP32-CAM", "C++", "PWM", "H-bridge", "WebSocket", "HTTP"],
+      "overview": "The project combines a mobile robotic platform, wireless commands and a live camera feed to enable remote operation over a browser.",
+      "contributions": ["Developed the browser-based driving interface and wireless command handling.", "Implemented PWM motor control through H-bridge drivers.", "Integrated the ESP32-CAM live video stream with the control interface."],
+      "architecture": ["Browser driving interface", "Wi-Fi / WebSocket commands", "ESP32-CAM & PWM control", "H-bridge motors & video feed"],
+      "approach": "The controller interprets driving commands and controls motor outputs, while the camera feed provides visual feedback to the browser.",
+      "outcomes": ["A wirelessly operated car with live video and browser-based control."],
+      "media": [],
+      "resources": []
+    }
+  }
+  </script>
+  <script>
+    // All case studies share this template. Add images, videos and downloads in
+    // each project's media/resources arrays; empty sections are not rendered.
+    (function () {
+      const slug = new URLSearchParams(window.location.search).get("project");
+      if (!slug) return;
+      const catalog = JSON.parse(document.getElementById("project-catalog").textContent);
+      const home = document.getElementById("main");
+      const page = document.getElementById("project-main");
+      const p = Object.prototype.hasOwnProperty.call(catalog, slug) ? catalog[slug] : null;
+      function el(tag, className, text) {
+        const n = document.createElement(tag);
+        if (className) n.className = className;
+        if (text !== undefined) n.textContent = text;
+        return n;
+      }
+      function link(label, href, className) {
+        const a = el("a", className, label);
+        a.href = href;
+        return a;
+      }
+      function section(title) {
+        const s = el("section", "case-section");
+        s.append(el("h2", "", title));
+        page.append(s);
+        return s;
+      }
+      function bullets(items) {
+        const list = el("ul");
+        items.forEach(item => list.append(el("li", "", item)));
+        return list;
+      }
+      home.hidden = true;
+      page.hidden = false;
+      document.querySelector(".skip").href = "#project-main";
+      const crumb = el("nav", "breadcrumb");
+      crumb.setAttribute("aria-label", "Project breadcrumb");
+      crumb.append(link("← All projects", "./#projects"), el("span", "", "/"), el("span", "", p ? p.category : "Project"));
+      page.append(crumb);
+      if (!p) {
+        const head = el("div", "case-intro");
+        head.append(el("h1", "", "Project not found"), el("p", "case-summary", "This project link is not available."), link("Return to projects", "./#projects", "button primary"));
+        page.append(head);
+        document.title = "Project not found | Zain Ali Zahid";
+        return;
+      }
+      // Keep individual links shareable and give the active case study a useful title.
+      document.title = p.title + " | Zain Ali Zahid";
+      document.querySelector('meta[name="description"]').setAttribute("content", p.summary);
+      document.querySelector('meta[property="og:title"]').setAttribute("content", p.title + " | Zain Ali Zahid");
+      document.querySelector('meta[property="og:description"]').setAttribute("content", p.summary);
+      document.querySelector('link[rel="canonical"]').href = "https://zainzahid.me/?project=" + encodeURIComponent(slug);
+      document.querySelector('meta[property="og:url"]').setAttribute("content", "https://zainzahid.me/?project=" + encodeURIComponent(slug));
+      const header = el("div", "case-intro");
+      const category = el("p", "eyebrow", p.category);
+      if (p.status) category.append(el("span", "status", p.status));
+      const tags = el("ul", "tags");
+      tags.setAttribute("aria-label", "Technologies");
+      p.tags.forEach(t => tags.append(el("li", "", t)));
+      header.append(category, el("h1", "", p.title), el("p", "case-summary", p.summary), tags);
+      page.append(header);
+      // Supported media: image {src, alt, caption}, video {src, poster, caption},
+      // link {href, title, caption}; optionally featured:true for a full-width item.
+      if (p.media && p.media.length) {
+        const s = section("Project demonstration & media");
+        const grid = el("div", "case-media");
+        p.media.forEach(m => {
+          const fig = el("figure", "media-item" + (m.featured ? " featured" : ""));
+          if (m.kind === "image") {
+            const img = el("img");
+            img.src = m.src;
+            img.alt = m.alt || p.title;
+            img.loading = "lazy";
+            fig.append(img);
+          } else if (m.kind === "video") {
+            const video = el("video");
+            video.src = m.src;
+            video.controls = true;
+            video.preload = "metadata";
+            if (m.poster) video.poster = m.poster;
+            fig.append(video);
+          } else if (m.kind === "link") {
+            const a = link(m.title || "Watch demonstration", m.href, "asset-link");
+            a.target = "_blank";
+            a.rel = "noopener noreferrer";
+            fig.append(a);
+          }
+          if (m.caption) fig.append(el("figcaption", "", m.caption));
+          grid.append(fig);
+        });
+        s.append(grid);
+      }
+      section("Project overview").append(el("p", "", p.overview));
+      section("My contribution").append(bullets(p.contributions));
+      const archSection = section(p.architectureTitle || "System architecture");
+      const flow = el("div", "architecture");
+      flow.setAttribute("role", "img");
+      flow.setAttribute("aria-label", p.architecture.join(" then "));
+      p.architecture.forEach((stage, index) => {
+        if (index > 0) {
+          const arrow = el("span", "flow-arrow", "→");
+          arrow.setAttribute("aria-hidden", "true");
+          flow.append(arrow);
+        }
+        flow.append(el("div", "stage", stage));
+      });
+      archSection.append(flow);
+      section("Engineering approach").append(el("p", "", p.approach));
+      section(p.outcomesTitle || "Project outcomes").append(bullets(p.outcomes));
+      // Resources: {title, href, type, description}. Keep public files in
+      // assets/projects/<slug>/ and use descriptive filenames.
+      if (p.resources && p.resources.length) {
+        const s = section("Documentation & resources");
+        p.resources.forEach(r => {
+          const a = link("", r.href, "asset-link");
+          a.append(el("strong", "", r.title + (r.type ? " · " + r.type : "")));
+          if (r.description) a.append(el("span", "", r.description));
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          s.append(a);
+        });
+      }
+      const bottom = el("div", "case-bottom");
+      bottom.append(link("← Back to all projects", "./#projects"));
+      page.append(bottom);
+    })();
+  </script>
 
 
 </body>
